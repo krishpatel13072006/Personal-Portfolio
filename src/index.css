@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Portfolio Design System - Inspired by vibrant gradient designs */
+
+@layer base {
+  :root {
+    /* Brand Colors - Purple/Blue with Orange Accents */
+    --brand-primary: 258 89% 66%; /* Vibrant purple */
+    --brand-secondary: 242 91% 69%; /* Blue purple */
+    --brand-accent: 25 95% 53%; /* Vibrant orange */
+    --brand-accent-light: 33 100% 65%; /* Light orange */
+    
+    /* Background System */
+    --background: 0 0% 100%;
+    --background-secondary: 240 6% 97%;
+    --foreground: 222 22% 5%;
+    
+    /* Surface Colors */
+    --surface: 0 0% 100%;
+    --surface-secondary: 240 6% 97%;
+    --surface-tertiary: 240 5% 94%;
+    
+    /* Text Hierarchy */
+    --text-primary: 222 22% 5%;
+    --text-secondary: 222 13% 46%;
+    --text-muted: 222 10% 65%;
+    --text-inverse: 0 0% 100%;
+    
+    /* Interactive Elements */
+    --primary: 258 89% 66%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 258 89% 60%;
+    
+    --secondary: 240 6% 97%;
+    --secondary-foreground: 222 22% 5%;
+    --secondary-hover: 240 5% 94%;
+    
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --accent-hover: 25 95% 48%;
+    
+    /* Status Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* UI Elements */
+    --border: 240 6% 90%;
+    --border-secondary: 240 5% 84%;
+    --input: 240 6% 97%;
+    --ring: 258 89% 66%;
+    --radius: 0.75rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-brand: 0 10px 40px -10px hsl(var(--brand-primary) / 0.3);
+    --shadow-accent: 0 10px 40px -10px hsl(var(--brand-accent) / 0.3);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand-primary)), hsl(var(--brand-secondary)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--brand-accent)), hsl(var(--brand-accent-light)));
+    --gradient-surface: linear-gradient(135deg, hsl(var(--surface)), hsl(var(--surface-secondary)));
+    --gradient-text: linear-gradient(135deg, hsl(var(--brand-primary)), hsl(var(--brand-accent)));
+    
+    /* Animation Variables */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  .dark {
+    --background: 222 47% 6%;
+    --background-secondary: 222 47% 8%;
+    --foreground: 210 40% 98%;
+    
+    --surface: 222 47% 6%;
+    --surface-secondary: 222 47% 8%;
+    --surface-tertiary: 222 47% 11%;
+    
+    --text-primary: 210 40% 98%;
+    --text-secondary: 215 20% 65%;
+    --text-muted: 215 16% 47%;
+    --text-inverse: 222 22% 5%;
+    
+    --secondary: 222 47% 11%;
+    --secondary-foreground: 210 40% 98%;
+    --secondary-hover: 222 47% 15%;
+    
+    --border: 222 47% 15%;
+    --border-secondary: 222 47% 20%;
+    --input: 222 47% 11%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-['Inter',sans-serif] selection:bg-brand-primary/20;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variant-numeric: tabular-nums;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-primary to-brand-accent bg-clip-text text-transparent;
+  }
+  
+  /* Glass Effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20;
+  }
+  
+  .glass-dark {
+    @apply bg-surface/80 backdrop-blur-lg border border-white/10;
+  }
+  
+  /* Animated Underline */
+  .animated-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-gradient-to-r after:from-brand-primary after:to-brand-accent after:transition-all after:duration-300 hover:after:w-full;
+  }
+  
+  /* Floating Animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  /* Pulse Glow */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes pulse-glow {
+    from { box-shadow: 0 0 20px hsl(var(--brand-primary) / 0.2); }
+    to { box-shadow: 0 0 40px hsl(var(--brand-primary) / 0.4), 0 0 60px hsl(var(--brand-accent) / 0.2); }
+  }
+  
+  /* Scale on Hover */
+  .hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+  
+  /* Slide Up Animation */
+  .slide-up {
+    @apply translate-y-10 opacity-0 transition-all duration-700;
+  }
+  
+  .slide-up.in-view {
+    @apply translate-y-0 opacity-100;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
