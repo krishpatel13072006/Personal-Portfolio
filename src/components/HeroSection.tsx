@@ -9,7 +9,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen relative overflow-hidden bg-gradient-primary">
+    <section id="home" className="min-h-screen relative overflow-hidden bg-black">
       {/* Decorative Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-32 h-32 bg-brand-accent/20 rounded-full blur-xl float" />
@@ -26,7 +26,7 @@ const HeroSection = () => {
           <div className="space-y-8 slide-up">
             <div className="space-y-4">
               <p className="text-brand-accent-light font-medium text-lg">Hello, I'm</p>
-              <h1 className="text-5xl lg:text-7xl font-bold text-text-inverse leading-tight">
+              <h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight">
                 Krish <span className="gradient-text bg-gradient-to-r from-brand-accent to-brand-accent-light bg-clip-text text-transparent">Patel</span>
               </h1>
               <h2 className="text-xl lg:text-2xl text-white/90 font-medium">
@@ -53,7 +53,7 @@ const HeroSection = () => {
                 variant="outline" 
                 size="lg"
                 onClick={() => scrollToSection('contact')}
-                className="border-white/30 text-white hover:bg-white/10"
+                 className="border-white/30 text-none transition-transform duration-300 hover:scale-[1.05]"
               >
                 <Mail className="w-5 h-5" />
                 Contact Me
